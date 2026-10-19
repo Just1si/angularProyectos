@@ -1,8 +1,10 @@
 // importamos el archivo de estilos CSS
 import './style.css'
 // importamos archivo de prácticas
-import './topics/03-Objetos-e-Interfaces'
-
+// import './topics/03-Objetos-e-Interfaces'
+// import './topics/04-funciones.ts'
+import './topics/T3.4 Trabajando con funciones'
+//import './topics/05-Funciones2.0'
 // buscamos el div con id 'app' que hay en index.html
 const appDiv = document.querySelector<HTMLDivElement>('#app')!;
 
