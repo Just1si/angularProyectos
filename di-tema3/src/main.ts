@@ -2,9 +2,13 @@
 import './style.css'
 // importamos archivo de prácticas
 // import './topics/03-Objetos-e-Interfaces'
-// import './topics/04-funciones.ts'
-import './topics/T3.4 Trabajando con funciones'
+// import './topics/04-funciones2.0.ts'
+//import './topics/T3.4 Trabajando con funciones'
 //import './topics/05-Funciones2.0'
+//import './topics/06-Desestructuracion-de-Objetos'
+//import './topics/T3.6 Desestructurando-Objetos'
+// import './topics/T3.7-Desestructurando-Arrays'
+import './topics/T3.8 Desestructurando Argumentos'
 // buscamos el div con id 'app' que hay en index.html
 const appDiv = document.querySelector<HTMLDivElement>('#app')!;
 
