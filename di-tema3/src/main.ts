@@ -8,7 +8,8 @@ import './style.css'
 //import './topics/06-Desestructuracion-de-Objetos'
 //import './topics/T3.6 Desestructurando-Objetos'
 // import './topics/T3.7-Desestructurando-Arrays'
-import './topics/T3.8 Desestructurando Argumentos'
+//import './topics/T3.8 Desestructurando Argumentos'
+import './topics/T3.9.2 t9 modulo-alumnos.ts'
 // buscamos el div con id 'app' que hay en index.html
 const appDiv = document.querySelector<HTMLDivElement>('#app')!;
 
