@@ -39,4 +39,4 @@ const resultado = calculaImpuesto({
 console.log('Total',resultado[0]);
 console.log('Impuesto',resultado[1]);
 
-export {};
+export  {};
