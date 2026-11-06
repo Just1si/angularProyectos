@@ -1,4 +1,4 @@
-import { Persona } from './T3.11.1 Persona herencia';
+import { Persona } from './T3.11.1_Persona_herencia';
 
 class Alumno extends Persona {
     // Declaración explícita de los atributos específicos de Alumno

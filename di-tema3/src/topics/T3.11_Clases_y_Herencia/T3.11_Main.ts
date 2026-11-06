@@ -1,5 +1,5 @@
-import { Profesor } from './T3.11.2 Profesor';
-import { Alumno } from './T3.11.2 Alumno';
+import { Profesor } from './T3.11.2_Profesor';
+import { Alumno } from './T3.11.2_Alumno';
 
 // 1. Crear una instancia de Profesor
 const profesor1 = new Profesor(

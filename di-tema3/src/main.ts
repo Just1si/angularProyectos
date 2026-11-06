@@ -10,7 +10,9 @@ import './style.css'
 // import './topics/T3.7-Desestructurando-Arrays'
 //import './topics/T3.8 Desestructurando Argumentos'
 //import './topics/T3.9.2 t9 modulo-alumnos.ts'
-import './topics/T.3.12_Herencia_y_Composicion/main.ts'
+import './topics/T3.12_Herencia_y_Composicion/T3.12_main'
+//import './topics/Ejemplos_Clase/17-Decoradores'
+
 // buscamos el div con id 'app' que hay en index.html
 const appDiv = document.querySelector<HTMLDivElement>('#app')!;
 

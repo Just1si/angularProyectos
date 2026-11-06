@@ -1,6 +1,6 @@
 // Importamos tanto Persona como Direccion desde el archivo base
-import { Persona } from "./Persona";
-import type { Direccion } from "./Persona";
+import { Persona } from "./T3.12_Persona";
+import type { Direccion } from "./T3.12_Persona";
 
 // se nos pide que los jugadores tengan categoria y en java hubiera usado un enum para hacerlo
 // pero parece que el uso "tradicional" de enum está obsoleto y VSC no lo permite,
@@ -26,9 +26,9 @@ class Jugador extends Persona {
         nombre: string,
         apellidos: string,
         telefono: string,
-        direccion: Direccion,
         categoria: CategoriaType,
-        genero: string
+        direccion?: Direccion,
+        genero?: string
     ) {
         super(nombre, apellidos, telefono, direccion, genero);
         this.categoria = categoria;

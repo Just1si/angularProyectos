@@ -1,15 +1,15 @@
-import { 
-    matricularAlumno, 
-    mostrarAlumnos, 
-    mostrarDireccionInstituto 
-} from './T3.9.1 t9modulo-instituto';
+import {
+    matricularAlumno,
+    mostrarAlumnos,
+    mostrarDireccionInstituto
+} from '../T3.9.1 t9modulo-instituto';
 
-import type { 
-    Instituto, 
-    Alumno, 
-    Ensenanza, 
-    Direccion 
-} from './T3.9.1 t9modulo-instituto';
+import type {
+    Instituto,
+    Alumno,
+    Ensenanza,
+    Direccion
+} from '../T3.9.1 t9modulo-instituto';
 // creamos 3 enseñanzas
 const ensenanza1: Ensenanza = {
     nivel: '1º ESO',
@@ -88,4 +88,4 @@ matricularAlumno(instituto, alumno2);
 // mostramos el listado completo de alumnos matriculados
 mostrarAlumnos(instituto);
 
-export {};
+export { };

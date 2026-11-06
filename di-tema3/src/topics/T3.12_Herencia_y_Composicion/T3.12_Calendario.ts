@@ -1,4 +1,4 @@
-import { Partido } from './Partido';
+import { Partido } from './T3.12_Partido';
 
 // un calendario es, esencialmente, una sucesión de partidos en unas fechas determinadas, por lo que 
 // su atributo principal debería ser una lista de partidos (o un array de partidos para no volvernos locos)

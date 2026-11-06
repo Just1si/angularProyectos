@@ -1,9 +1,9 @@
-import { Persona } from "./Persona";
+import { Persona } from "./T3.12_Persona";
 // como comentabamos en la clase persona, al tener la última versión de TS y de VSC hay algunas caracteristicas que resultan 
 // extrañas, o diferentes de los apuntes, como es la obligatoriedad de importar las interfaces (o al menos a mi en este caso es lo que me ha sucedido)
 // como import type en vez de usar directamente el import
 
-import type { Direccion } from "./Persona";
+import type { Direccion } from "./T3.12_Persona";
 
 class Arbitro extends Persona {
 
@@ -15,10 +15,11 @@ class Arbitro extends Persona {
         nombre: string,
         apellidos: string,
         telefono: string,
-        direccion: Direccion,
+
         //añadimos el nuevo parámetro antes que el atributo opcional
         numeroColegiado: number,
-        genero: string
+        direccion?: Direccion,
+        genero?: string
     ) {
         // llamamos al super constructor y le pasamos los parametros
         super(nombre, apellidos, telefono, direccion, genero);

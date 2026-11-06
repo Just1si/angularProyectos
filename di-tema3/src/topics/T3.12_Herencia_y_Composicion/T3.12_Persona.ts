@@ -25,16 +25,15 @@ class Persona {
 
     protected nombre: string;
     protected apellidos: string;
-    protected genero?: string;
     protected telefono: string;
-    protected direccion: Direccion; // TypeScript valida que el objeto tenga la estructura de arriba
-
+    protected genero?: string;
+    protected direccion?: Direccion; // TypeScript valida que el objeto tenga la estructura de arriba
 
     constructor(
         nombre: string,
         apellidos: string,
         telefono: string,
-        direccion: Direccion,
+        direccion?: Direccion,
         genero?: string
     ) {
         this.nombre = nombre;
@@ -42,6 +41,14 @@ class Persona {
         this.telefono = telefono;
         this.direccion = direccion;
         this.genero = genero;
+    }
+
+    public getNombre(): string {
+        return `${this.nombre} ${this.apellidos}`;
+    }
+
+    public getDireccion(): Direccion | undefined {
+        return this.direccion;
     }
 
 }
