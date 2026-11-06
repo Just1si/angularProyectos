@@ -1,31 +1,29 @@
 import { Partido } from './Partido';
 
+// un calendario es, esencialmente, una sucesión de partidos en unas fechas determinadas, por lo que 
+// su atributo principal debería ser una lista de partidos (o un array de partidos para no volvernos locos)
 class Calendario {
-    // Definimos el listado indefinido de partidos
     private partidos: Partido[];
 
-    // El constructor inicializa el calendario. Puede empezar vacío o con partidos previos.
-    constructor(partidosIniciales: Partido[] = []) {
-        this.partidos = partidosIniciales;
+    constructor() {
+        // Inicializamos el array vacío porque al inicio de temporada no se ha jugado ningún partido todavía
+        this.partidos = [];
     }
 
-    // Método para añadir un partido individual al calendario de la liga
+    // recibimos un partido y usamos push como en los ArrayList de java para ir sumando partidos 
+    // como si de una pila se tratase
     public agregarPartido(partido: Partido): void {
         this.partidos.push(partido);
     }
 
     public mostrarCalendario(): void {
-        this.partidos.forEach((partido, index) => {
-            // Imprime los datos de espacio-tiempo en una línea
-            console.log(`J${index + 1}: ${partido.obtenerInformaciónCompleta()}`);
-            // Imprime la frase de quién ha ganado justo debajo
-            partido.calcularGanador();
-        });
+        for (let i = 0; i < this.partidos.length; i++) {
+            const partidoActual = this.partidos[i];
+
+            console.log(`Jornada${i + 1}: ${partidoActual.obtenerInformaciónCompleta()}`);
+            partidoActual.calcularGanador();
+        }
     }
-
-
-
 }
-
 
 export { Calendario };
