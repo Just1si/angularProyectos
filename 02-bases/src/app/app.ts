@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ContadorComponent } from './contador/contador';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ContadorComponent],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
