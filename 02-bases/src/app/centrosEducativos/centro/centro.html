@@ -1,0 +1,23 @@
+<h1>{{ nombre }}</h1>
+
+<dl>
+  <dt>Localidad:</dt>
+  <dd>{{ localidad }}</dd>
+
+  <dt>Familias Profesionales:</dt>
+  <dd>
+    <ul>
+      @for (familia of familiasProfesionales; track familia) {
+      <li>{{ familia }}</li>
+      }
+    </ul>
+  </dd>
+
+  <dt>Logotipo:</dt>
+  <dd>
+    <img [src]="logoCentro" [alt]="'Logo de ' + nombre" width="150">
+  </dd>
+</dl>
+
+<button (click)="cambiarCentro()">Cambiar centro</button>
+<button (click)="resetearCentro()">Resetear</button>
