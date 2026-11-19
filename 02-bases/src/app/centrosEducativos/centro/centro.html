@@ -1,13 +1,14 @@
-<h1>{{ nombre }}</h1>
+@if (centroActual) {
+<h1>{{ centroActual.nombre }}</h1>
 
 <dl>
   <dt>Localidad:</dt>
-  <dd>{{ localidad }}</dd>
+  <dd>{{ centroActual.localidad }}</dd>
 
   <dt>Familias Profesionales:</dt>
   <dd>
     <ul>
-      @for (familia of familiasProfesionales; track familia) {
+      @for (familia of centroActual.familiasProfesionales; track familia) {
       <li>{{ familia }}</li>
       }
     </ul>
@@ -15,9 +16,40 @@
 
   <dt>Logotipo:</dt>
   <dd>
-    <img [src]="logoCentro" [alt]="'Logo de ' + nombre" width="150">
+    <img [src]="centroActual.logoCentro" [alt]="'Logo de ' + centroActual.nombre" width="150">
   </dd>
 </dl>
+} @else {
+<h1>No quedan centros en el listado</h1>
+}
 
-<button (click)="cambiarCentro()">Cambiar centro</button>
-<button (click)="resetearCentro()">Resetear</button>
+<!-- Botonera de navegación y gestión -->
+<div class="botones">
+  @if (indiceActual > 0) {
+  <button (click)="anterior()">&lt; ANTERIOR</button>
+  }
+
+  <button (click)="eliminarPosicion()" [disabled]="centros.length === 0">
+    X ELIMINAR POSICIÓN
+  </button>
+
+  <button (click)="insertarPosicion()" [disabled]="pilaEliminados.length === 0">
+    O INSERTAR
+  </button>
+
+  @if (indiceActual < centros.length - 1) { <button (click)="posterior()">&gt; POSTERIOR</button>
+    }
+</div>
+
+<!-- Contenido de la PILA -->
+<hr>
+<h3>Contenido de la PILA:</h3>
+@if (pilaEliminados.length > 0) {
+<ul>
+  @for (centro of pilaEliminados.slice().reverse(); track $index) {
+  <li>{{ centro.nombre }}</li>
+  }
+</ul>
+} @else {
+<p>La pila está vacía.</p>
+}

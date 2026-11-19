@@ -10,5 +10,7 @@ import { Centro } from './centrosEducativos/centro/centro';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App { }
+export class App {
+  public title: string = 'Centros educativos';
+}
 
