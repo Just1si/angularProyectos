@@ -23,30 +23,32 @@
 <h1>No quedan centros en el listado</h1>
 }
 
-<!-- Botonera de navegación y gestión -->
 <div class="botones">
   @if (indiceActual > 0) {
-  <button (click)="anterior()">&lt; ANTERIOR</button>
+  <button type="button" (click)="anterior()">&lt; ANTERIOR</button>
   }
 
-  <button (click)="eliminarPosicion()" [disabled]="centros.length === 0">
-    X ELIMINAR POSICIÓN
+  <button type="button" (click)="eliminarPosicion()" [disabled]="centros.length === 0">
+    X ELIMINAR
   </button>
 
-  <button (click)="insertarPosicion()" [disabled]="pilaEliminados.length === 0">
+  <span class="posicion">
+    POSICIÓN: {{ centros.length > 0 ? indiceActual + 1 : 0 }} / {{ centros.length }}
+  </span>
+
+  <button type="button" (click)="insertarPosicion()" [disabled]="pilaEliminados.length === 0">
     O INSERTAR
   </button>
 
-  @if (indiceActual < centros.length - 1) { <button (click)="posterior()">&gt; POSTERIOR</button>
+  @if (indiceActual < centros.length - 1) { <button type="button" (click)="posterior()">&gt; POSTERIOR</button>
     }
 </div>
 
-<!-- Contenido de la PILA -->
 <hr>
 <h3>Contenido de la PILA:</h3>
 @if (pilaEliminados.length > 0) {
 <ul>
-  @for (centro of pilaEliminados.slice().reverse(); track $index) {
+  @for (centro of pilaEliminados.slice().reverse(); track centro.nombre) {
   <li>{{ centro.nombre }}</li>
   }
 </ul>

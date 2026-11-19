@@ -14,11 +14,9 @@ export interface CentroEducativo {
   templateUrl: './centro.html',
 })
 export class Centro {
-  // Índice del centro seleccionado actualmente
-  public indiceActual: number = 0;
+  indiceActual = 0;
 
-  // Listado principal de centros
-  public centros: CentroEducativo[] = [
+  centros: CentroEducativo[] = [
     {
       nombre: 'IES Playamar',
       localidad: 'Torremolinos',
@@ -26,7 +24,7 @@ export class Centro {
         'Informática y Comunicaciones',
         'Transporte y Mantenimiento de Vehículos',
       ],
-      logoCentro: 'assets/logoPlayamar.jpeg',
+      logoCentro: 'public/assets/logoPlayamar.jpeg',
     },
     {
       nombre: 'IES Jacarandá',
@@ -35,7 +33,7 @@ export class Centro {
         'Hostelería y Turismo',
         'Industrias Alimentarias',
       ],
-      logoCentro: 'assets/logoJacaranda.jpeg',
+      logoCentro: 'public/assets/logoJacaranda.jpeg',
     },
     {
       nombre: 'IES Arroyo de la Miel',
@@ -44,57 +42,56 @@ export class Centro {
         'Administración y Gestión',
         'Comercio y Marketing',
       ],
-      logoCentro: 'assets/logoArroyo.jpeg',
+      logoCentro: 'public/assets/logoArroyo.jpeg',
     },
   ];
 
-  // PILA donde se almacenan los centros eliminados (LIFO)
-  public pilaEliminados: CentroEducativo[] = [];
+  pilaEliminados: CentroEducativo[] = [];
 
-  // Getter para obtener el centro actual de forma limpia en el HTML
   get centroActual(): CentroEducativo | undefined {
     return this.centros[this.indiceActual];
   }
 
-  // Navegar hacia atrás
   anterior(): void {
     if (this.indiceActual > 0) {
       this.indiceActual--;
     }
   }
 
-  // Navegar hacia adelante
   posterior(): void {
     if (this.indiceActual < this.centros.length - 1) {
       this.indiceActual++;
     }
   }
 
-  // ELIMINAR: Saca el centro con splice() y lo mete en la pila con push()
+  // Elimina el centro de la posición actual y lo envía a la pila de eliminados
   eliminarPosicion(): void {
-    if (this.centros.length === 0) return;
+    // Si el array está vacío (longitud 0), no hay nada que borrar y salimos
+    if (!this.centros.length) return;
 
-    // splice devuelve un array con los elementos eliminados; tomamos el [0]
-    const eliminado = this.centros.splice(this.indiceActual, 1)[0];
+    // splice() borra 1 elemento en indiceActual y devuelve un array con lo eliminado;
+    // con [borrado] extraemos directamente ese centro
+    const [borrado] = this.centros.splice(this.indiceActual, 1);
 
-    if (eliminado) {
-      this.pilaEliminados.push(eliminado);
-    }
+    // push() añade el centro al final del array (cima de la pila) para que pop()
+    // saque siempre el último en entrar (LIFO: Last In, First Out)
+    this.pilaEliminados.push(borrado);
 
-    // Ajustar el índice si eliminamos el último elemento de la lista
+    // Si borramos el último elemento y el índice queda fuera de rango, retrocedemos uno
+    // para evitar apuntar a una posición inexistente (out of bounds)
     if (this.indiceActual >= this.centros.length && this.indiceActual > 0) {
       this.indiceActual--;
     }
   }
 
-  // INSERTAR: Saca el último centro de la pila con pop() y lo mete en la posición actual con splice()
+  // Recupera el último centro eliminado de la pila y lo coloca en la posición actual
   insertarPosicion(): void {
-    if (this.pilaEliminados.length === 0) return;
+    // pop() saca y devuelve el último elemento añadido a la pila (LIFO)
+    const recuperado = this.pilaEliminados.pop();
+    if (!recuperado) return; // Si la pila está vacía, no insertamos nada y salimos
 
-    const centroRecuperado = this.pilaEliminados.pop();
-
-    if (centroRecuperado) {
-      this.centros.splice(this.indiceActual, 0, centroRecuperado);
-    }
+    // splice() modifica directamente el array original (redimensionándolo e insertando
+    // `recuperado` en indiceActual sin borrar nada, desplazando los demás elementos)
+    this.centros.splice(this.indiceActual, 0, recuperado);
   }
 }
