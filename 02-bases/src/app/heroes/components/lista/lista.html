@@ -1,0 +1,10 @@
+<h3>Lista de Héroes</h3>
+
+<ul class="mt-2 list-group">
+    <!-- en Angular usamos for para iterar sobre listas
+     de igual forma que en otros lenguajes y frameworks solo que lo invocamos con @ 
+     e iteramos como si fuera una lista en python (o al menos es muy similar) -->
+    @for (nombre of nombreHeroes; track nombre){
+    <li class="list-group-item">{{ nombre }}</li>
+    }
+</ul>

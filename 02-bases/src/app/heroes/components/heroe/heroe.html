@@ -1,0 +1,28 @@
+<h1>{{NombreCapitalizado}}</h1>
+<dl>
+
+  <dt>Nombre:</dt>
+  <dd>{{nombre}}</dd>
+
+  <dt>Edad:</dt>
+  <dd>{{edad}}</dd>
+
+  <dt>Descripcion:</dt>
+  <dd>{{getDescripcionHeroe()}}</dd>
+
+  <dt>Nombre Capitalizado:</dt>
+  <dd>{{NombreCapitalizado}}</dd>
+
+</dl>
+
+@if (nombre === 'Goku') {
+<button class="btn btn-primary" (click)="cambiarNombre()">
+  Cambiar nombre
+</button>
+}
+
+@if (edad === 34) {
+<button class="btn btn-primary" (click)="cambiarEdad()">
+  Cambiar edad
+</button>
+}

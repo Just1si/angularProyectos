@@ -1,16 +1,15 @@
 import { Component } from '@angular/core';
-import { NgIf } from '@angular/common';
 
 @Component({
-  imports: [NgIf],
   selector: 'app-heroe',
+  standalone: false,
   styleUrl: './heroe.css',
   templateUrl: './heroe.html',
 })
 export class Heroe {
 
-  public nombre: string = "Son Goku";
-  public edad: number = 3;
+  public nombre: string = "Goku";
+  public edad: number = 34;
 
   public get NombreCapitalizado(): string {
     return this.nombre.toUpperCase();
@@ -29,6 +28,6 @@ export class Heroe {
 
   }
   public cambiarEdad(): void {
-    this.edad = 35;
+    this.edad = 38;
   }
 }

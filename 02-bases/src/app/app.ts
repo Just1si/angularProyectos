@@ -1,16 +1,14 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { ContadorComponent } from './contador/contador';
-import { Heroe } from './heroes/heroe/heroe';
-import { Centro } from './centrosEducativos/centro/centro';
+import { HeroesModule } from './heroes/components/heroes.module';
 
 @Component({
-  imports: [RouterOutlet, Centro, Heroe],
+  imports: [HeroesModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  public title: string = 'Centros educativos';
+  public title: string = ' Listas de Héroes';
 }
 

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Heroe } from './heroe';
+import { Heroe } from './heroe.component';
 
 describe('Heroe', () => {
   let component: Heroe;
