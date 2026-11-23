@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { ContadorComponent } from './contador/contador';
-import { HeroesModule } from './heroes/components/heroes.module';
+import { Heroe } from './heroes/heroe/heroe';
+import { Centro } from './centrosEducativos/centro/centro';
 
 @Component({
-  imports: [HeroesModule],
+  imports: [RouterOutlet, Centro, Heroe],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
