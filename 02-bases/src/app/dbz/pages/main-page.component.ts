@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Personaje } from '../interfaces/personaje';
 import { DbzListaComponent } from '../components/dbz-lista/dbz-lista.component';
 import { DbzAddPJComponent } from '../components/dbz-add-pj/dbz-add-pj.component';

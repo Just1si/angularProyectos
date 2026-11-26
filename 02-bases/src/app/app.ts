@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { ContadorComponent } from './contador/contador';
-import { Heroe } from './heroes/heroe/heroe';
-import { Centro } from './centrosEducativos/centro/centro';
+import { RouterOutlet } from '@angular/router';
+import { HeroesModule } from './heroes/components/heroes.module';
+import { DbzModule } from './dbz/dbz.module';
 
 @Component({
-  imports: [RouterOutlet, Centro, Heroe],
+  imports: [RouterOutlet, HeroesModule, DbzModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -12,4 +12,3 @@ import { Centro } from './centrosEducativos/centro/centro';
 export class App {
   public title: string = ' Listas de Héroes';
 }
-
