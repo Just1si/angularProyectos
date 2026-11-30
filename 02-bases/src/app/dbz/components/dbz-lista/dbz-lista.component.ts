@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Personaje } from '../../interfaces/personaje';
 
 @Component({
@@ -13,4 +13,15 @@ export class DbzListaComponent {
     nombre: 'Default',
     fuerza: 0
   }];
+
+  @Output()
+  public onDelete: EventEmitter<number> = new EventEmitter();
+
+  public onDeletePersonaje(index: number): void {
+    this.onDelete.emit(index);
+  }
+
+
 }
+
+

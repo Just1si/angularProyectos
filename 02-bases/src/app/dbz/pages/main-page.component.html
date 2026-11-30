@@ -3,10 +3,11 @@
 
 <div class="row">
   <div class="col">
-    <app-dbz-lista [miLista]="personajes"></app-dbz-lista>
+    <app-dbz-lista [miLista]="personajes" (onDelete)="onDeletePersonaje($event)">
+    </app-dbz-lista>
   </div>
 
   <div class="col">
-    <app-dbz-add-pj></app-dbz-add-pj>
+    <app-dbz-add-pj (onNewPersonaje)="onNewPersonaje($event)"></app-dbz-add-pj>
   </div>
 </div>

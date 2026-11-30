@@ -16,5 +16,21 @@ export class MainPageComponent {
   }, {
     nombre: 'Picolo',
     fuerza: 6900
+  }, {
+    nombre: 'Trunks',
+    fuerza: 7900
   }];
+
+  public onNewPersonaje(personaje: Personaje): void {
+
+    this.personajes = [...this.personajes, personaje]
+
+    console.log(this.personajes)
+  }
+
+  public onDeletePersonaje(index: number): void {
+    this.personajes.splice(index, 1);
+  }
+
 }
+
