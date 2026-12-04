@@ -6,13 +6,10 @@ import { DbzListaComponent } from './components/dbz-lista/dbz-lista.component';
 import { MainPageComponent } from './pages/main-page.component';
 
 @NgModule({
-  declarations: [],
+  declarations: [DbzAddPJComponent, DbzListaComponent, MainPageComponent],
   imports: [
     CommonModule,
-    FormsModule,
-    DbzAddPJComponent,
-    DbzListaComponent,
-    MainPageComponent
+    FormsModule
   ],
   exports: [MainPageComponent]
 })

@@ -8,7 +8,7 @@
       <strong>Fuerza: </strong>
       <span>{{ personaje.fuerza }}</span>
     </div>
-    <button class="btn btn-danger">X</button>
+    <button class="btn btn-danger" (click)="borrarPersonaje(personaje.id)">X</button>
   </li>
   }
 </ul>
