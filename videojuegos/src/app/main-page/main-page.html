@@ -1,0 +1,10 @@
+<section>
+  <h2>Gestión de Videojuegos</h2>
+
+  <app-add-videojuego (agregarVideojuego)="onNuevoVideojuego($event)" />
+
+  <app-lista-videojuego
+    [videojuegos]="videojuegos"
+    (eliminarVideojuego)="borrarJuego($event)"
+  />
+</section>

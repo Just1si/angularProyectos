@@ -1,0 +1,22 @@
+<div>
+  <h3>Listado de videojuegos</h3>
+
+  <ul>
+    @for (
+      juego of videojuegos;
+      track juego.id;
+      let i = $index;
+      let primero = $first;
+      let ultimo = $last
+    ) {
+      <li [ngClass]="getClasesFila(i, primero, ultimo)">
+        <span>
+          <strong>#{{ i + 1 }}</strong> — {{ juego.nombre }} — {{ juego.precio }} €
+        </span>
+        <button type="button" (click)="onEliminar(juego.id)">Eliminar</button>
+      </li>
+    } @empty {
+      <li>No quedan videojuegos</li>
+    }
+  </ul>
+</div>

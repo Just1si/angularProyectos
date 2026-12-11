@@ -1,0 +1,31 @@
+<form (ngSubmit)="onAgregarVideojuego()" #formVideojuego="ngForm" novalidate>
+  <h3>Añadir videojuego</h3>
+
+  <div>
+    <label for="nombre">Nombre:</label>
+    <input
+      id="nombre"
+      name="nombre"
+      type="text"
+      placeholder="Ej. Elden Ring"
+      [(ngModel)]="nombre"
+      required
+    />
+  </div>
+
+  <div>
+    <label for="precio">Precio (€):</label>
+    <input
+      id="precio"
+      name="precio"
+      type="number"
+      step="0.01"
+      min="0"
+      placeholder="Ej. 59.99"
+      [(ngModel)]="precio"
+      required
+    />
+  </div>
+
+  <button type="submit">Añadir</button>
+</form>
