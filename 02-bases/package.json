@@ -7,7 +7,11 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:02-bases": "node dist/02-bases/server/server.mjs"
+    "serve:ssr:02-bases": "node dist/02-bases/server/server.mjs",
+    "delete:docs" : "del docs",
+    "copy:dist" : "copyfiles dist/02-bases/browser/* ./docs/ -f",
+    "build:href" : "ng build --base-href ./",
+    "build:github" : "npm run delete:docs && npm run build:href && npm run copy:dist"
   },
   "private": true,
   "packageManager": "npm@11.19.1",
@@ -31,6 +35,8 @@
     "@angular/compiler-cli": "^22.2.0",
     "@types/express": "^5.0.1",
     "@types/node": "^22.12.0",
+    "copyfiles": "^2.4.1",
+    "del-cli": "^8.0.1",
     "jsdom": "^30.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",

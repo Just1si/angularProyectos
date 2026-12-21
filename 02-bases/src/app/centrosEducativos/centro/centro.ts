@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
+import {v4 as uuid} from 'uuid';
+
 
 export interface CentroEducativo {
+  id: string,
   nombre: string;
   localidad: string;
   familiasProfesionales: string[];
@@ -14,10 +17,12 @@ export interface CentroEducativo {
   templateUrl: './centro.html',
 })
 export class Centro {
-  indiceActual = 0;
 
-  centros: CentroEducativo[] = [
+  constructor(){}
+
+  public centros: CentroEducativo[] = [
     {
+      id: uuid(),
       nombre: 'IES Playamar',
       localidad: 'Torremolinos',
       familiasProfesionales: [
@@ -27,6 +32,7 @@ export class Centro {
       logoCentro: 'public/assets/logoPlayamar.jpeg',
     },
     {
+      id: uuid(),
       nombre: 'IES Jacarandá',
       localidad: 'Churriana (Málaga)',
       familiasProfesionales: [
@@ -36,6 +42,7 @@ export class Centro {
       logoCentro: 'public/assets/logoJacaranda.jpeg',
     },
     {
+      id: uuid(),
       nombre: 'IES Arroyo de la Miel',
       localidad: 'Benalmádena',
       familiasProfesionales: [
@@ -46,52 +53,4 @@ export class Centro {
     },
   ];
 
-  pilaEliminados: CentroEducativo[] = [];
-
-  get centroActual(): CentroEducativo | undefined {
-    return this.centros[this.indiceActual];
-  }
-
-  anterior(): void {
-    if (this.indiceActual > 0) {
-      this.indiceActual--;
-    }
-  }
-
-  posterior(): void {
-    if (this.indiceActual < this.centros.length - 1) {
-      this.indiceActual++;
-    }
-  }
-
-  // Elimina el centro de la posición actual y lo envía a la pila de eliminados
-  eliminarPosicion(): void {
-    // Si el array está vacío (longitud 0), no hay nada que borrar y salimos
-    if (!this.centros.length) return;
-
-    // splice() borra 1 elemento en indiceActual y devuelve un array con lo eliminado;
-    // con [borrado] extraemos directamente ese centro
-    const [borrado] = this.centros.splice(this.indiceActual, 1);
-
-    // push() añade el centro al final del array (cima de la pila) para que pop()
-    // saque siempre el último en entrar (LIFO: Last In, First Out)
-    this.pilaEliminados.push(borrado);
-
-    // Si borramos el último elemento y el índice queda fuera de rango, retrocedemos uno
-    // para evitar apuntar a una posición inexistente (out of bounds)
-    if (this.indiceActual >= this.centros.length && this.indiceActual > 0) {
-      this.indiceActual--;
-    }
-  }
-
-  // Recupera el último centro eliminado de la pila y lo coloca en la posición actual
-  insertarPosicion(): void {
-    // pop() saca y devuelve el último elemento añadido a la pila (LIFO)
-    const recuperado = this.pilaEliminados.pop();
-    if (!recuperado) return; // Si la pila está vacía, no insertamos nada y salimos
-
-    // splice() modifica directamente el array original (redimensionándolo e insertando
-    // `recuperado` en indiceActual sin borrar nada, desplazando los demás elementos)
-    this.centros.splice(this.indiceActual, 0, recuperado);
-  }
 }

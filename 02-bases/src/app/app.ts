@@ -4,7 +4,7 @@ import { HeroesModule } from './heroes/components/heroes.module';
 import { DbzModule } from './dbz/dbz.module';
 
 @Component({
-  imports: [RouterOutlet, HeroesModule, DbzModule],
+  imports: [ HeroesModule, DbzModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
